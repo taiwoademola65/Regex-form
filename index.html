@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regex Form</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+  <div class="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md">
+      <h2 class="mt-6 text-center text-3xl leading-9 font-extrabold text-gray-900">
+        Create a new account
+      </h2>
+    </div>
+
+    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+      <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <form method="POST" action="#">
+
+          <!-- Full Name -->
+          <div>
+            <label for="email" class="block text-sm font-medium leading-5  text-gray-700">Full Name</label>
+            <div class="mt-1 relative rounded-md shadow-sm">
+              <input id="nameInput" onkeyup="nameCheck()" name="name" placeholder="John Doe" type="text" required=""
+                class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:shadow-outline-blue focus:border-blue-300 transition duration-150 ease-in-out sm:text-sm sm:leading-5">
+              <div class="hidden absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                    clip-rule="evenodd">
+                  </path>
+                </svg>
+              </div>
+            </div>
+            <div style="display: none;" id="nameNavigation">
+            <p id="nameLength" style="color: gray;">Minimum length should be 5</p>
+            <p id="nameSpace" style="color: gray;">Name must be spaced</p>
+            <p id="nameNumber" style="color: gray;">Name should not contain a number</p>
+            </div>
+          </div>
+
+
+          <!-- Phone Number -->
+          <div class="mt-6">
+            <label for="phone" class="block text-sm font-medium leading-5 text-gray-700">
+              Phone Number
+            </label>
+            <div class="mt-1 rounded-md shadow-sm">
+              <input id="phoneInput" onkeyup="phoneCheck()" name="phone" type="text" required=""
+                class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:shadow-outline-blue focus:border-blue-300 transition duration-150 ease-in-out sm:text-sm sm:leading-5">
+            </div>
+            <div id="phoneNavigation" style="display: none;">
+            <p style="color: gray;" id="phoneLength">should contains at least 11 digits</p>
+            <p style="color: gray;" id="phoneCode">Start with country code(+)</p>
+            <p style="color: gray;" id="phoneLetter">Should not contain letters</p>
+            </div>
+          </div>
+
+          <!-- Email Address -->
+          <div class="mt-6">
+            <label for="email" class="block text-sm font-medium leading-5 text-gray-700">
+              Email address
+            </label>
+            <div class="mt-1 relative rounded-md shadow-sm">
+              <input id="emailInput" onkeyup="emailCheck()" name="email" placeholder="user@example.com" type="email" required=""
+                class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:shadow-outline-blue focus:border-blue-300 transition duration-150 ease-in-out sm:text-sm sm:leading-5">
+              <div class="hidden absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                    clip-rule="evenodd"></path>
+                </svg>
+              </div>
+            </div>
+            <div id="emailNavigation" style="display: none;">
+              <p id="emailCharacter" style="color: gray;">Should contain @</p>
+              <p id="emailDot" style="color: gray;">Should contain .</p>
+
+
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mt-6">
+            <label for="password" class="block text-sm font-medium leading-5 text-gray-700">
+              Password
+            </label>
+            <div class="mt-1 rounded-md shadow-sm">
+              <input id="passwordInput" onkeyup="passwordCheck()" name="password" type="password" required=""
+                class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:shadow-outline-blue focus:border-blue-300 transition duration-150 ease-in-out sm:text-sm sm:leading-5">
+            </div>
+            <div style="display: none;" id="validation">
+              <p style="color: gray;" id="upperCase">Contains uppercase letters</p>
+              <p style="color: gray;" id="lowerCase">Contains lowercase letters</p>
+              <p style="color: gray;" id="length">At least 8 characters</p>
+              <p style="color: gray;" id="number">Contains at least one number</p>
+              <p style="color: gray;" id="character">Contains special character</p>
+            </div>
+          </div>
+
+
+          <!-- Button -->
+          <div class="mt-6">
+            <span class="block w-full rounded-md shadow-sm">
+              <button type="submit"
+                class="w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-500 focus:outline-none focus:border-indigo-700 focus:shadow-outline-indigo active:bg-indigo-700 transition duration-150 ease-in-out">
+                Create account
+              </button>
+            </span>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
